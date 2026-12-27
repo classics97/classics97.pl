@@ -789,6 +789,25 @@ h3 {
 .mdot { fill: var(--coral); stroke: #211819; stroke-width: 4; }
 .mtext { fill: #211819; font: 34px var(--display); text-anchor: middle; }
 
+/* Zamówienie */
+
+.order [hidden] { display: none; }
+.order .field { display: block; margin-top: 1rem; font-weight: 600; }
+.order small { font-weight: 400; }
+.order input:not([type="radio"], [type="checkbox"]), .order select, .order textarea { display: block; width: 100%; min-height: 3rem; margin-top: 0.35rem; padding: 0.6rem 0.75rem; border: 2px solid currentColor; border-radius: 4px; background: transparent; color: inherit; font: inherit; }
+.order option { color: #211819; background: #fffdfc; }
+.item { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0 0.75rem; padding-bottom: 0.75rem; }
+.order .pick { display: flex; gap: 0.75rem; align-items: flex-start; margin-top: 0.75rem; }
+.order .pick input { flex: none; width: 1.3rem; height: 1.3rem; margin: 0.15rem 0 0; accent-color: #b0485a; }
+.order .button { margin-top: 1rem; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.item .plain { justify-self: start; margin-top: 0.5rem; }
+.order .plain { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+.order .line { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.5rem; }
+.order .total { padding-top: 0.5rem; border-top: 2px solid currentColor; font-size: 1.25rem; }
+.order .err:not(:empty) { padding: 0.75rem 1rem; border-radius: 4px; background: #f9d5d6; color: #211819; font-weight: 600; }
+.order h3, .order .plain { margin-top: 1.5rem; }
+.hp { position: absolute; left: -200vw; }
+
 /* Poradnik */
 
 .page-text { padding-block: clamp(3.5rem, 8vw, 6rem) clamp(4.5rem, 9vw, 7rem); }
@@ -835,6 +854,9 @@ h3 {
 }
 
 @media (max-width: 30rem) {
+  .item .field:first-child { grid-column: 1 / -1; }
+  .item { grid-template-columns: 1fr 1fr; }
+
   .nav {
     gap: 0.35rem 1rem;
   }
