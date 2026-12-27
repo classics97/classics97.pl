@@ -1,3 +1,4 @@
 .DS_Store
 # Materiały wewnętrzne (dane osób, kwoty): repozytorium jest publiczne
 /PROJEKT ODZIE*/
+node_modules/
