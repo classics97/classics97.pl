@@ -753,6 +753,42 @@ h3 {
 .t3 { background: #f9d5d6; }
 .t4 { background: #e3d6d3; }
 
+/* Zdjęcia koszulek */
+
+.fan {
+  display: flex;
+  justify-content: center;
+}
+
+.fan img {
+  width: 38%;
+  height: auto;
+  margin-inline: -3%;
+}
+
+.fan img:nth-child(1) { rotate: -7deg; }
+.fan img:nth-child(2) { z-index: 1; }
+.fan img:nth-child(3) { rotate: 7deg; }
+
+.products article p { margin: 0; }
+.products .price { font-weight: 700; }
+.products .button { margin-top: 0.6rem; }
+
+/* Poradnik */
+
+.page-text { padding-block: clamp(3.5rem, 8vw, 6rem) clamp(4.5rem, 9vw, 7rem); }
+
+.article { max-width: 46rem; margin-inline: auto; }
+.article h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+.article h2:not(:first-child) { margin-top: 2.5rem; }
+.article p, .article ul, .article ol, .article table { margin-top: 1rem; max-width: none; }
+.article ul, .article ol { padding-left: 1.4rem; }
+.article ul { list-style: disc; }
+.article ol { list-style: decimal; }
+.article li + li { margin-top: 0.5rem; }
+.article table { width: 100%; border-collapse: collapse; text-align: left; }
+.article th, .article td { padding: 0.6rem 0.8rem 0.6rem 0; border-bottom: 1px solid currentColor; }
+
 @media (max-width: 52rem) {
   .page-grid,
   .hero-copy,
