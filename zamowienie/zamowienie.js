@@ -1,12 +1,14 @@
 const $ = (id) => document.getElementById(id);
 const zl = (n) => n.toFixed(2).replace('.', ',') + ' zł';
+const cena = (id, n = 1) => C.koszulki[id][1] == null ? 'do wyceny' : zl(C.koszulki[id][1] * n);
+const razem = (l, x) => l.some((p) => C.koszulki[p.id][1] == null) ? x === 0 ? 'do wyceny' : `${zl(x)} + wycena` : zl(x);
 const el = (t, p = {}, ...d) => { const e = Object.assign(document.createElement(t), p); e.append(...d); return e; };
 let C;
 
 function row(id, first) {
   const r = el('div', { className: 'item' });
   const opt = (v, t, s) => el('option', { value: v, textContent: t, selected: s });
-  const a = el('select', { className: 'i-id' }, ...Object.entries(C.koszulki).map(([k, v]) => opt(k, `${v[0]}, ${zl(v[1])}`, k === id)));
+  const a = el('select', { className: 'i-id' }, ...Object.entries(C.koszulki).map(([k, v]) => opt(k, `${v[0]}, ${cena(k)}`, k === id)));
   const b = el('select', { className: 'i-size' }, opt('', 'wybierz', true), ...C.rozmiary.map((x) => opt(x, x)));
   const c = el('select', { className: 'i-qty' }, ...Array.from({ length: 10 }, (_, i) => opt(i + 1, i + 1)));
   r.append(el('label', { className: 'field' }, 'Koszulka', a), el('label', { className: 'field' }, 'Rozmiar', b), el('label', { className: 'field' }, 'Sztuk', c));
@@ -23,7 +25,7 @@ function sum() {
   $('locker').hidden = ship() !== 'paczkomat';
   const l = items(); const [t, d] = total(l);
   const w = (a, b, c = '') => el('div', { className: 'line ' + c }, el('span', { textContent: a }), el('b', { textContent: b }));
-  $('sum').replaceChildren(...l.map((p) => w(`${C.koszulki[p.id][0]}${p.rozmiar ? ', ' + p.rozmiar : ''}, ${p.ile} szt.`, zl(C.koszulki[p.id][1] * p.ile))), w(ship() === 'paczkomat' ? 'Paczkomat' : 'Odbiór osobisty', zl(d)), w('Razem', zl(t + d), 'total'));
+  $('sum').replaceChildren(...l.map((p) => w(`${C.koszulki[p.id][0]}${p.rozmiar ? ', ' + p.rozmiar : ''}, ${p.ile} szt.`, cena(p.id, p.ile))), w(ship() === 'paczkomat' ? 'Paczkomat' : 'Odbiór osobisty', zl(d)), w('Razem', razem(l, t + d), 'total'));
 }
 async function find() {
   const z = $('zip').value.replace(/\D/g, '').replace(/^(\d{2})(\d{3})$/, '$1-$2');
@@ -51,12 +53,14 @@ function send(e) {
   if ($('imie').value.trim().length < 3) b.push('Podaj imię i nazwisko.');
   if (!/^\S+@\S+\.\S{2,}$/.test($('email').value.trim())) b.push('Sprawdź adres e-mail.');
   if ($('telefon').value.replace(/\D/g, '').length < 9) b.push('Podaj numer telefonu.');
+  if (l.some((p) => p.id === 'wlasny') && $('uwagi').value.trim().length < 5) b.push('Opisz w uwagach swój pomysł.');
   if (b.length) { $('err').textContent = b.join(' '); return; }
   const v = (i) => $(i).value.trim();
   const [t, d] = total(l);
-  const m = ['Hej, chcę zamówić:', ...l.map((p) => `- ${C.koszulki[p.id][0]}, rozmiar ${p.rozmiar}, ${p.ile} szt., ${zl(C.koszulki[p.id][1] * p.ile)}`), '',
+  const m = ['Hej, chcę zamówić:', ...l.map((p) => `- ${C.koszulki[p.id][0]}, rozmiar ${p.rozmiar}, ${p.ile} szt., ${cena(p.id, p.ile)}`), '',
     ship() === 'paczkomat' ? `Dostawa: Paczkomat ${v('punkt').replace(/^[^,\s]+/, (x) => x.toUpperCase())}, ${zl(d)}` : 'Dostawa: odbiór osobisty we Wrocławiu, 0 zł',
-    `Razem: ${zl(t + d)}`, '', `Imię i nazwisko: ${v('imie')}`, `E-mail: ${v('email')}`, `Telefon: ${v('telefon')}`];
+    `Razem: ${razem(l, t + d)}`, '', `Imię i nazwisko: ${v('imie')}`, `E-mail: ${v('email')}`, `Telefon: ${v('telefon')}`];
+  if (l.some((p) => p.id === 'wlasny')) m.push('Zdjęcie lub grafikę wyślę razem z tą wiadomością.');
   if (v('uwagi')) m.push(`Uwagi: ${v('uwagi')}`);
   $('msg').value = m.join('\n'); $('copied').textContent = '';
   $('mail').href = `mailto:classics97@gmail.com?subject=${encodeURIComponent('Zamówienie: ' + l.map((p) => C.koszulki[p.id][0]).join(', '))}&body=${encodeURIComponent(m.join('\r\n'))}`;
@@ -68,7 +72,7 @@ function instagram() {
   if (navigator.clipboard) navigator.clipboard.writeText($('msg').value).then(ok, nie); else nie();
   window.open('https://ig.me/m/classics97.pl', '_blank', 'noopener');
 }
-fetch('/zamowienie/cennik.json').then((r) => r.json()).then((c) => {
+fetch('/zamowienie/cennik.json?v=2').then((r) => r.json()).then((c) => {
   C = c; const k = new URLSearchParams(location.search).get('k');
   row(Object.hasOwn(C.koszulki, k) ? k : 'granat', true); sum();
   $('add').onclick = () => { row('granat'); sum(); }; $('find').onclick = find;

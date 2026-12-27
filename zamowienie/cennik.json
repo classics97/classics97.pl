@@ -3,8 +3,10 @@
   "rozmiary": ["S", "M", "L", "XL"],
   "koszulki": {
     "pixel-one": ["Pixel One", 139], "pixel-two": ["Pixel Two", 149], "pixel-three": ["Pixel Three", 159],
+    "pixel-four": ["Pixel Four", null],
     "sexy-one": ["Sexy One", 79.9], "sexy-duo": ["Sexy Duo", 79.9], "sexy-trio": ["Sexy Trio", 79.9],
     "player-uno": ["Player Uno", 100], "player-duo": ["Player Duo", 100], "hot-as-f": ["Hot as F*", 100],
-    "granat": ["Granat", 100], "red-gun": ["Red Gun", 100]
+    "granat": ["Granat", 100], "red-gun": ["Red Gun", 100],
+    "wlasny": ["Własny projekt", null]
   }
 }
