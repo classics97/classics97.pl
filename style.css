@@ -836,7 +836,7 @@ h3 {
 
 @media (max-width: 30rem) {
   .nav {
-    gap: 0.35rem 1.1rem;
+    gap: 0.35rem 1rem;
   }
 
   .steps ol {
