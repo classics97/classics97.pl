@@ -9,6 +9,14 @@
     <image:image><image:loc>https://classics97.pl/zdjecia/granat.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://classics97.pl/zwroty/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://classics97.pl/rozmiary/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
     <loc>https://classics97.pl/poradnik/</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
@@ -27,6 +35,10 @@
     <image:image><image:loc>https://classics97.pl/zdjecia/player-duo.webp</image:loc></image:image>
     <image:image><image:loc>https://classics97.pl/zdjecia/hot-as-f.webp</image:loc></image:image>
     <image:image><image:loc>https://classics97.pl/zdjecia/red-gun.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://classics97.pl/regulamin/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://classics97.pl/kolekcje/sexy/</loc>
@@ -49,6 +61,10 @@
     <image:image><image:loc>https://classics97.pl/zdjecia/pixel-two.webp</image:loc></image:image>
     <image:image><image:loc>https://classics97.pl/zdjecia/pixel-three.webp</image:loc></image:image>
     <image:image><image:loc>https://classics97.pl/zdjecia/pixel-four.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://classics97.pl/polityka-prywatnosci/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://classics97.pl/koszulki-z-logo-firmy/</loc>
